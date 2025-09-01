@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FootballLiveTracker</title>
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <button id="menuToggle" class="icon-btn" aria-label="Abrir menu">☰</button>
+    <div class="brand">⚽ <strong>Football<span class="accent">Live</span>Tracker</strong></div>
+    <div id="lastUpdate" class="muted">—</div>
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <h2>Filtros</h2>
+    <label>Região
+      <select id="regionSelect">
+        <option value="sa">América do Sul</option>
+        <option value="ee">Europa Oriental</option>
+        <option value="asia">Ásia</option>
+      </select>
+    </label>
+    <label>Campeonato
+      <select id="leagueSelect"><option value="">Todos</option></select>
+    </label>
+    <label>Temporada
+      <select id="seasonSelect"></select>
+    </label>
+    <button id="applyFilters" class="btn-primary">Aplicar filtros</button>
+    <hr/>
+    <h3>Árbitros</h3>
+    <input id="refereeSearch" placeholder="Nome do árbitro" />
+    <button id="loadReferees" class="btn-secondary">Pesquisar</button>
+    <p class="muted small">Dados por API-FOOTBALL</p>
+  </aside>
+
+  <main class="container">
+    <section class="card">
+      <div class="row between center">
+        <h2>Partidas ao vivo</h2>
+        <div id="liveCount" class="pill">—</div>
+      </div>
+      <div id="globalAlerts" class="alerts"></div>
+    </section>
+
+    <section class="card">
+      <ul id="matchesList" class="matches"></ul>
+      <div id="matchesLoading" class="loading">Carregando dados...</div>
+      <div id="matchesError" class="error" hidden>Erro ao carregar dados da API. Tente novamente mais tarde.</div>
+    </section>
+
+    <section class="card">
+      <div class="row between center">
+        <h2>Ranking de Árbitros</h2>
+      </div>
+      <div id="refereesPanel" class="referees"></div>
+      <div id="refereesLoading" class="loading" hidden>Carregando dados...</div>
+      <div id="refereesError" class="error" hidden>Erro ao carregar dados da API. Tente novamente mais tarde.</div>
+    </section>
+
+    <section class="card">
+      <h2>Agregados por Campeonato</h2>
+      <div id="leagueAggregates" class="aggregates"></div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> FootballLiveTracker — Dados fornecidos por API‑FOOTBALL</footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "routes": [
+    {
+      "src": "/api/fixtures/live",
+      "dest": "/api/fixtures_live.js"
+    },
+    {
+      "src": "/api/fixtures/([0-9]+)/statistics",
+      "dest": "/api/fixtures_[id]_statistics.js"
+    },
+    {
+      "src": "/api/leagues",
+      "dest": "/api/leagues.js"
+    },
+    {
+      "src": "/api/fixtures/byLeague",
+      "dest": "/api/fixtures_byleague.js"
+    },
+    {
+      "src": "/api/referees/top",
+      "dest": "/api/referees_top.js"
+    },
+    {
+      "src": "/api/referees/search",
+      "dest": "/api/referees_search.js"
+    }
+  ]
+}
